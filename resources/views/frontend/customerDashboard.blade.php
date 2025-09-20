@@ -1,78 +1,14 @@
 
-@extends('layouts.header_footer.frontendmaster')
+@extends('layouts.frontendmaster')
 @section('content')
-      <!-- sidebar cart - start
-            ================================================== -->
-            <div class="sidebar-menu-wrapper">
-                <div class="cart_sidebar">
-                    <button type="button" class="close_btn"><i class="fal fa-times"></i></button>
-                    <ul class="cart_items_list ul_li_block mb_30 clearfix">
-                        <li>
-                            <div class="item_image">
-                                <img src="assets/images/cart/cart_img_1.jpg" alt="image_not_found">
-                            </div>
-                            <div class="item_content">
-                                <h4 class="item_title">Yellow Blouse</h4>
-                                <span class="item_price">$30.00</span>
-                            </div>
-                            <button type="button" class="remove_btn"><i class="fal fa-trash-alt"></i></button>
-                        </li>
-                        <li>
-                            <div class="item_image">
-                                <img src="assets/images/cart/cart_img_2.jpg" alt="image_not_found">
-                            </div>
-                            <div class="item_content">
-                                <h4 class="item_title">Yellow Blouse</h4>
-                                <span class="item_price">$30.00</span>
-                            </div>
-                            <button type="button" class="remove_btn"><i class="fal fa-trash-alt"></i></button>
-                        </li>
-                        <li>
-                            <div class="item_image">
-                                <img src="assets/images/cart/cart_img_3.jpg" alt="image_not_found">
-                            </div>
-                            <div class="item_content">
-                                <h4 class="item_title">Yellow Blouse</h4>
-                                <span class="item_price">$30.00</span>
-                            </div>
-                            <button type="button" class="remove_btn"><i class="fal fa-trash-alt"></i></button>
-                        </li>
-                    </ul>
 
-                    <ul class="total_price ul_li_block mb_30 clearfix">
-                        <li>
-                            <span>Subtotal:</span>
-                            <span>$90</span>
-                        </li>
-                        <li>
-                            <span>Vat 5%:</span>
-                            <span>$4.5</span>
-                        </li>
-                        <li>
-                            <span>Discount 20%:</span>
-                            <span>- $18.9</span>
-                        </li>
-                        <li>
-                            <span>Total:</span>
-                            <span>$75.6</span>
-                        </li>
-                    </ul>
-                    <ul class="btns_group ul_li_block clearfix">
-                        <li><a class="btn btn_primary" href="cart.html">View Cart</a></li>
-                        <li><a class="btn btn_secondary" href="checkout.html">Checkout</a></li>
-                    </ul>
-                </div>
-                <div class="cart_overlay"></div>
-            </div>
-            <!-- sidebar cart - end
-            ================================================== -->
 
             <!-- breadcrumb_section - start
             ================================================== -->
             <div class="breadcrumb_section">
                 <div class="container">
                     <ul class="breadcrumb_nav ul_li">
-                        <li><a href="index.html">Home</a></li>
+                        <li><a href="{{ route('index') }}">Home</a></li>
                         <li>My Account</li>
                     </ul>
                 </div>
@@ -102,20 +38,24 @@
                                     <form class="row g-3 p-2">
                                         <div class="col-md-6">
                                             <label for="inputnamel4" class="form-label">Name</label>
-                                            <input type="text" class="form-control" id="inputnamel4" value="Mr. Jon Doe">
+                                            <input type="text" class="form-control" id="inputnamel4" value="{{ Auth::user()->name }}">
                                         </div>
                                         <div class="col-md-6">
                                             <label for="inputEmail4" class="form-label">Email</label>
-                                            <input type="email" class="form-control" id="inputEmail4" value="jon@doe.com">
+                                            <input type="email" class="form-control" id="inputEmail4" value="{{ Auth::user()->email }}">
                                         </div>
-                                        <div class="col-md-12">
+                                        {{-- <div class="col-md-12">
                                             <label for="inputPassword4" class="form-label">Password</label>
                                             <input type="password" class="form-control" id="inputPassword4">
-                                        </div>
+                                        </div> --}}
                                         <div class="col-12 text-center">
                                             <button type="submit" class="btn btn-primary active">Update</button>
                                         </div>
+
                                      </form>
+                                     <div class="col-12 text-center">
+                                        <a href="{{ route('resetpassword') }}">Reset Password?</a>
+                                     </div>
                                     </div>
                                 <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
                                     <h5 class="text-center pb-3">Your Orders</h5>

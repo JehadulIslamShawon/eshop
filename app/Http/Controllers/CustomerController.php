@@ -16,14 +16,14 @@ class CustomerController extends Controller
     public function customerreg(Request $request)
     {
         // validation code for capcha and other start
-         $request->validate([
+        $request->validate([
             'name' => 'required',
             'email' => 'required',
             'phone_number' => 'required',
             'password' => 'required',
             'g-recaptcha-response' => 'required|captcha'
         ]);
-         // validation code for capcha and other end
+        // validation code for capcha and other end
         // return $request;
         User::insert([
             'name' => $request->name,
@@ -43,9 +43,14 @@ class CustomerController extends Controller
         // echo $request->password;
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
             return redirect('home');
-        }else{
+        } else {
             echo "email ar password didnt get";
         }
     }
-}
 
+    // reset password
+    public function resetpassword(Request $request) {
+        // echo "password chnage krte ascho?";
+        return redirect('password/reset');
+    }
+}
