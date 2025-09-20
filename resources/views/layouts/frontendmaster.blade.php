@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
 
-    <title>Stowaa</title>
+    <title>Ecommerce</title>
     <link rel="shortcut icon" href="{{ asset('frontend_assets') }}/images/logo/favourite_icon_1.png">
 
     <!-- fraimwork - css include -->
@@ -34,7 +34,9 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend_assets') }}/css/nice-select.css">
 
     <!-- woocommercen - css include -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend_assets') }}/css/woocommerce.css">
+    <link rel="stylesheet" type="text/css" href="{{ asset('frontend_assets') }}/css/woocommerce-2.css">
+    {{-- the next link is disable for break the checkout pages  --}}
+    {{-- <link rel="stylesheet" type="text/css" href="{{ asset('frontend_assets') }}/css/woocommerce.css"> --}}
 
     <!-- custom - css include -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend_assets') }}/css/style.css">
@@ -85,7 +87,7 @@
                             </ul>
                         </div>
                         <div class="col col-md-6">
-                            <p class="header_hotline">Call us toll free: <strong>+1888 234 5678</strong></p>
+                            <p class="header_hotline">Call us toll free: <strong>+8801790860199</strong></p>
                         </div>
                     </div>
                 </div>
@@ -148,7 +150,7 @@
                                     <li>
                                         <span class="cart_icon">
                                             <i class="icon icon-ShoppingCart"></i>
-                                            <small class="cart_counter">3</small>
+                                            <small class="cart_counter">{{ App\Models\Cart::where('customer_id',Auth::id())->count() }}</small>
                                         </span>
                                     </li>
                                 </ul>
@@ -164,22 +166,20 @@
                         <div class="col col-md-3">
                             <div class="allcategories_dropdown">
                                 <button class="allcategories_btn" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#allcategories_collapse" aria-expanded="false"
+                                    data-bs-target="#allcategories_collapse" aria-expanded="{{ request()->routeIs('index') ? 'true' : 'false' }}"
                                     aria-controls="allcategories_collapse">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg" width="32px"
-                                        height="32px" viewBox="0 0 24 24" aria-labelledby="statsIconTitle"
-                                        stroke="#000" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" fill="none" color="#000">
-                                        <title id="statsIconTitle">Stats</title>
-                                        <path d="M6 7L15 7M6 12L18 12M6 17L12 17" />
-                                    </svg>
+                                   <svg role="img" xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" viewBox="0 0 24 24" aria-labelledby="statsIconTitle" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#000"> <title id="statsIconTitle">Stats</title> <path d="M6 7L15 7M6 12L18 12M6 17L12 17"/> </svg>
                                     Browse categories
                                 </button>
-                                <div class="allcategories_collapse" id="allcategories_collapse">
+
+                                   <div class="allcategories_collapse collapse {{ request()->routeIs('index') ? 'show' : '' }}" id="allcategories_collapse">
+                                    {{-- just check this condition right or wrong
+                                     {{ request()->routeIs('index') ? 'YES HOME' : 'NO NOT HOME' }}
+                                    end check --}}
                                     <div class="card card-body">
                                         <ul class="allcategories_list ul_li_block">
                                             <li><a href="shop_grid.html"><i class="icon icon-Starship"></i> New
-                                                    Arrival Products</a></li>
+                                                    Arrival ProductsA</a></li>
                                             <li><a href="shop_list.html"><i class="icon icon-WorldWide"></i> Most
                                                     Popular Products</a></li>
                                             <li><a href="shop_grid.html"><i class="icon icon-Star"></i> Deals of the
@@ -192,14 +192,7 @@
                                                     Electronics</a></li>
                                             <li><a href="shop_grid.html"><i class="icon icon-Car"></i> Automobiles &
                                                     Motorcycles</a></li>
-                                            <li><a href="shop_list.html"><i class="icon icon-Phone"></i> Mobile
-                                                    Accessories</a></li>
-                                            <li><a href="shop_grid.html"><i class="icon icon-DesktopMonitor"></i>
-                                                    Computer Accessories</a></li>
-                                            <li><a href="shop_list.html"><i class="icon icon-Bulb"></i> Consumer
-                                                    Electronics</a></li>
-                                            <li><a href="shop_grid.html"><i class="icon icon-Car"></i> Automobiles &
-                                                    Motorcycles</a></li>
+
                                         </ul>
                                     </div>
                                 </div>
@@ -216,7 +209,7 @@
                                         <li><a class="nav-link" href="{{ route('index') }}">Home</a></li>
                                         <li><a class="nav-link" href="{{ route('about') }}">About us</a></li>
                                         <li><a class="nav-link" href="#">Shop</a></li>
-                                        <li><a class="nav-link" href="#">Contact Us</a></li>
+                                        <li><a class="nav-link" href="{{ route('contact') }}">Contact Us</a></li>
                                       @auth
                                             <li><a class="nav-link"
                                                 href="#"onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Log
@@ -248,10 +241,9 @@
                                         {{ __('Role:') }} {{ Auth::user()->role }}</br>
                                     </li>
                                 @endauth
-
-
-                                <li>
-                                    <a href="#">
+                                    @guest
+                                         <li>
+                                    <a href="{{ route('account') }}">
                                         <svg role="img" xmlns="http://www.w3.org/2000/svg" width="30px"
                                             height="30px" viewBox="0 0 24 24" stroke="#051d43" stroke-width="1"
                                             stroke-linecap="square" stroke-linejoin="miter" fill="none"
@@ -262,19 +254,97 @@
                                         </svg>
                                     </a>
                                 </li>
+                                    @endguest
+                                    @auth
+                                        <a href="{{ route('home') }}">
+                                        <svg role="img" xmlns="http://www.w3.org/2000/svg" width="30px"
+                                            height="30px" viewBox="0 0 24 24" stroke="#051d43" stroke-width="1"
+                                            stroke-linecap="square" stroke-linejoin="miter" fill="none"
+                                            color="#2329D6">
+                                            <title id="personIconTitle">Person</title>
+                                            <path
+                                                d="M4,20 C4,17 8,17 10,15 C11,14 8,14 8,9 C8,5.667 9.333,4 12,4 C14.667,4 16,5.667 16,9 C16,14 13,14 14,15 C16,17 20,17 20,20" />
+                                        </svg>
+                                    </a>
+                                    @endauth
+
+
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </header>
+
+
         <!-- header_section - end
         ================================================== -->
 
         <!-- main body - start
         ================================================== -->
         <main>
+                        <!-- sidebar cart - start
+            ================================================== -->
+            <div class="sidebar-menu-wrapper">
+                @php
+                    $total = 0;
+                @endphp
+                <div class="cart_sidebar">
+                    <button type="button" class="close_btn"><i class="fal fa-times"></i></button>
+                    <ul class="cart_items_list ul_li_block mb_30 clearfix">
+                        @foreach (App\Models\Cart::where('customer_id', Auth::id())->get() as $cart)
+                             <li>
+                            <div class="item_image">
+                                {{-- <img src="{{ asset('uploads/thumbnail_photo') }}/{{ $cart->rel_to_product->thumbnail }}" alt="image_not_found"> --}}
+                                <img src="{{ asset('uploads/thumbnail_photo/' . ($cart->rel_to_product->thumbnail ?? 'default.png')) }}" alt="image_not_found">
 
+                            </div>
+                            <div class="item_content">
+                                <h4 class="item_title">{{ $cart->rel_to_product->name ?? 'Product Not Found' }}</h4>
+
+                                @if (optional($cart->rel_to_product)->discount_price)
+                                     <span class="item_price">&#2547;{{$cart->rel_to_product->discount_price ?? 'unknown price'}}</span>
+                                @else
+                                     <span class="item_price">&#2547;{{$cart->rel_to_product->regular_price ?? 'unknown price'}}</span>
+                                @endif
+
+                                <span class="item_price">Color: {{$cart->rel_to_color->color}}</span>
+                                <span class="item_price">Size: {{$cart->rel_to_size->size}}</span>
+                                <span class="item_price">Quantity: {{$cart->quantity}}</span>
+                            </div>
+                            <a href="{{ route('cart_delete',$cart->id) }}" type="button" class="remove_btn"><i class="fal fa-trash-alt"></i></a>
+                        </li>
+                         @if (optional($cart->rel_to_product)-> discount_price)
+                                         @php
+                                        $total += $cart->rel_to_product->discount_price * $cart->quantity;
+                                    @endphp
+                                    @else
+                                         @php
+                                        $total += optional($cart->rel_to_product)->regular_price * $cart->quantity;
+                                    @endphp
+                                    @endif
+                        @endforeach
+                    </ul>
+
+                         <ul class="total_price ul_li_block mb_30 clearfix">
+                        <li>
+                            <span>Total:</span>
+                            <span>&#2547;{{ $total }}</span>
+                        </li>
+                    </ul>
+
+                    <ul class="btns_group ul_li_block clearfix">
+                        <li><a class="btn btn_primary" href="{{ auth()->check() ? route('cartview') : route('account') }}">View Cart</a></li>
+                        <li><a class="btn btn_secondary" href="{{ auth()->check() ? route('checkout') : route('account') }}">Checkout</a></li>
+                    </ul>
+
+
+                </div>
+
+                <div class="cart_overlay"></div>
+            </div>
+            <!-- sidebar cart - end
+            ================================================== -->
 
 
 
@@ -407,7 +477,7 @@
                     <div class="row align-items-center">
                         <div class="col col-md-6">
                             <p class="copyright_text">
-                                ©2021 <a href="#!">stowaa</a>. All Rights Reserved.
+                                ©{{ \Carbon\Carbon::Now()->format('Y') }} <a href="#!">TechHandIT</a>. All Rights Reserved.
                             </p>
                         </div>
 
@@ -439,12 +509,14 @@
     <!-- google map  -->
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDk2HrmqE4sWSei0XdKGbOMOHN3Mm2Bf-M&ver=2.1.6"></script>
     <script src="{{ asset('frontend_assets') }}/js/gmaps.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- custom - main-js -->
     <script src="{{ asset('frontend_assets') }}/js/main.js"></script>
     {!! NoCaptcha::renderJs() !!}
 
 
+    @yield('footer_script')
 </body>
 
 </html>

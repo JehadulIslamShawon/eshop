@@ -1,11 +1,10 @@
-@extends('layouts/header_footer/header')
+@extends('layouts/dashboard')
 
-
-
-{{-- Content body start
+@section('content')
+    {{-- Content body start
         ***********************************--> --}}
-<div class="content-body">
-    <div class="container-fluid">
+
+
         <div class="page-titles">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:void(0)">App</a></li>
@@ -632,12 +631,15 @@
                 </div>
             </div>
         </div>
-    </div>
-</div>
+
+
 <!--**********************************
            Content body end
         ***********************************-->
 
 
 
-@extends('layouts/header_footer/footer')
+@endsection
+
+
+

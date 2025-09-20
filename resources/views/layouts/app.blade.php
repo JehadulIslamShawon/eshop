@@ -75,6 +75,11 @@
         <main class="py-4">
             @yield('content')
         </main>
+        @if(session('session_out_error'))
+    <div class="alert alert-warning">
+        {{ session('session_out_error') }}
+    </div>
+@endif
     </div>
 </body>
 </html>
